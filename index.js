@@ -17,6 +17,18 @@ mongoose.connect(process.env.MONGO_URI)
 
 // MongoDB connection
 
+// const cors = require("cors");
+
+app.use(cors({
+  origin: [
+    "http://localhost:3000", 
+    "https://yardstick-frontend.vercel.app"   // your frontend deployment URL
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true,
+}));
+
+
 
 // Health endpoint
 app.get("/health", (req, res) => res.json({ status: "ok" }));

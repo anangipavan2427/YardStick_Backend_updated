@@ -4,14 +4,16 @@ const jwt = require("jsonwebtoken");
 
 const login = async (req, res) => {
   const { email, password } = req.body;
+  console.log("in login request")
   try {
     const user = await User.findOne({ email }).populate("tenant");
-    if (!user) return res.status(401).json({ message: "Invalid credentials" });
     console.log("Login attempt:", email);
 console.log("Plain password from user:", password);
 console.log("Stored hashed password in DB:", user.password);
 
     console.log("In auth controller")
+    if (!user) return res.status(401).json({ message: "Invalid credentials" });
+    
    const bcrypt = require("bcrypt");
     const isMatch = await bcrypt.compare(password, user.password);
 
